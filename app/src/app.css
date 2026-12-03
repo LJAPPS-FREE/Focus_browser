@@ -64,3 +64,173 @@
   font-style: italic;
   font-display: swap;
 }
+
+
+/* --------------------------------------------------------------------------
+   FOCUS — Liquid Glass interface
+   Scoped to the desktop browser shell so embedded web pages remain untouched.
+   -------------------------------------------------------------------------- */
+:root {
+  --focus-violet: #a78bfa;
+  --focus-violet-strong: #8b5cf6;
+  --focus-cyan: #67e8f9;
+  --focus-ink: #090812;
+  --focus-glass-light: rgba(255, 255, 255, 0.62);
+  --focus-glass-dark: rgba(18, 16, 31, 0.72);
+  --focus-glass-border-light: rgba(255, 255, 255, 0.72);
+  --focus-glass-border-dark: rgba(214, 203, 255, 0.15);
+}
+
+body.focus-theme {
+  color: light-dark(#211b32, #f3efff);
+  background: light-dark(#e9e5f4, #090812);
+  color-scheme: light dark;
+}
+
+body.focus-theme .main {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(167, 139, 250, 0.25), transparent 38%),
+    radial-gradient(ellipse at 95% 100%, rgba(103, 232, 249, 0.16), transparent 35%),
+    light-dark(#e9e5f4, #090812) !important;
+}
+
+body.focus-theme .app-bar {
+  padding: 9px 12px 5px;
+  background: transparent;
+}
+
+body.focus-theme .tabs {
+  gap: 9px;
+}
+
+body.focus-theme .vertical-tabs-container {
+  padding: 10px 0 10px 10px;
+  background: transparent;
+}
+
+body.focus-theme .vertical-tabs-list {
+  border: 1px solid light-dark(rgba(255,255,255,.72), rgba(214,203,255,.13));
+  border-radius: 22px;
+  padding: 12px 9px 10px;
+  background: light-dark(rgba(255,255,255,.54), rgba(17,14,30,.72));
+  box-shadow: 0 18px 48px rgba(27, 16, 56, .12), inset 0 1px rgba(255,255,255,.58);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+}
+
+body.focus-theme .vertical-tabs-list .tabs-scroll-container {
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item {
+  border-radius: 13px;
+  color: light-dark(#514866, #e8e0ff);
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item.active {
+  border: 1px solid light-dark(rgba(255,255,255,.95), rgba(205,184,255,.3));
+  background: linear-gradient(135deg, rgba(167,139,250,.27), rgba(103,232,249,.13)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.58), 0 5px 18px rgba(97,68,160,.13) !important;
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item:hover:not(.active) {
+  background: light-dark(rgba(255,255,255,.58), rgba(255,255,255,.075)) !important;
+}
+
+body.focus-theme .vertical-tabs-list .add-tab-btn-container {
+  padding: 8px 3px 1px;
+  border-top: 1px solid light-dark(rgba(82,64,122,.12), rgba(255,255,255,.09));
+}
+
+body.focus-theme .tab-view {
+  min-width: 0;
+  padding: 8px 10px 10px;
+}
+
+body.focus-theme nav.navbar {
+  position: relative;
+  z-index: 3;
+  min-height: 48px;
+  height: 48px;
+  padding: 5px 9px;
+  border: 1px solid light-dark(rgba(255,255,255,.82), rgba(214,203,255,.17));
+  border-radius: 17px;
+  background: light-dark(rgba(255,255,255,.66), rgba(19,16,34,.76)) !important;
+  color: light-dark(#332a49, #f0eaff);
+  box-shadow: 0 8px 28px rgba(31,19,59,.10), inset 0 1px rgba(255,255,255,.65);
+  backdrop-filter: blur(30px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+}
+
+body.focus-theme nav.navbar .group {
+  gap: 3px;
+}
+
+body.focus-theme nav.navbar [data-button-root] {
+  border-radius: 11px;
+  color: light-dark(#51466a, #e9e0ff);
+  transition: background .16s ease, transform .16s ease;
+}
+
+body.focus-theme nav.navbar [data-button-root]:hover {
+  background: light-dark(rgba(153,119,235,.12), rgba(180,151,255,.14));
+}
+
+body.focus-theme nav.navbar .breadcrumbs,
+body.focus-theme nav.navbar .search {
+  min-width: 0;
+}
+
+body.focus-theme .tab-contents {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+body.focus-theme .container aside,
+body.focus-theme .container .sidebar-content {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+body.focus-theme .container aside {
+  margin-left: 5px;
+  border: 1px solid light-dark(rgba(255,255,255,.7), rgba(214,203,255,.14));
+  background: light-dark(rgba(255,255,255,.58), rgba(18,15,31,.74));
+  box-shadow: 0 12px 34px rgba(24,16,48,.10);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+}
+
+body.focus-theme .container .resize-handle {
+  width: 7px;
+}
+
+body.focus-theme .container .resize-handle::before {
+  width: 3px;
+  border-radius: 999px;
+  background: light-dark(rgba(129,99,194,.16), rgba(211,190,255,.2));
+}
+
+body.focus-theme :is(button, [role="button"], input, textarea, select) {
+  accent-color: var(--focus-violet-strong);
+}
+
+body.focus-theme :is(input, textarea, select) {
+  border-radius: 12px;
+}
+
+body.focus-theme :focus-visible {
+  outline: 2px solid rgba(167,139,250,.8);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.focus-theme nav.navbar,
+  body.focus-theme .vertical-tabs-list,
+  body.focus-theme .container aside {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: light-dark(#f5f1fc, #171326) !important;
+  }
+}
