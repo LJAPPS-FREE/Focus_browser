@@ -53,6 +53,8 @@
   onMount(() => {
     const unsubscribe = config.settings.subscribe((settings) => {
       const appStyle = settings?.app_style || 'light'
+      document.body.classList.add('focus-theme')
+      document.title = 'FOCUS'
       document.documentElement.dataset.colorScheme = appStyle
       document.documentElement.style.colorScheme = appStyle
     })
