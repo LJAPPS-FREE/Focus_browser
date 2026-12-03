@@ -103,6 +103,26 @@ body.focus-theme .tabs {
   gap: 9px;
 }
 
+body.focus-theme .tabs::before {
+  content: 'FOCUS';
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 12px 0 34px;
+  margin-right: 2px;
+  border-radius: 11px;
+  color: light-dark(#40335d, #f3edff);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  background:
+    radial-gradient(circle at 16px 15px, #b9a1ff 0 5px, #73ddeb 6px 8px, transparent 9px),
+    linear-gradient(135deg, rgba(167,139,250,.16), rgba(103,232,249,.08));
+  border: 1px solid light-dark(rgba(255,255,255,.7), rgba(214,203,255,.12));
+  box-shadow: inset 0 1px rgba(255,255,255,.42);
+}
+
 body.focus-theme .vertical-tabs-container {
   padding: 10px 0 10px 10px;
   background: transparent;
