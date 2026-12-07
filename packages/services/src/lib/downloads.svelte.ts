@@ -94,8 +94,8 @@ export class DownloadsManager {
         !downloadData.silent &&
         !(
           downloadData.mimeType.startsWith('image/') ||
-          downloadData.mimeType === 'video/' ||
-          downloadData.mimeType === 'audio/'
+          downloadData.mimeType.startsWith('video/') ||
+          downloadData.mimeType.startsWith('audio/')
         )
       ) {
         this.downloads.set(data.id, downloadData)
