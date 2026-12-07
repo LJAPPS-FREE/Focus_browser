@@ -254,3 +254,96 @@ body.focus-theme :focus-visible {
     background: light-dark(#f5f1fc, #171326) !important;
   }
 }
+
+/* FOCUS Liquid Glass — finishing pass for both tab layouts */
+body.focus-theme .app-bar {
+  position: relative;
+  z-index: 4;
+}
+
+body.focus-theme .tabs-list {
+  gap: 7px;
+  padding-inline: 5px;
+  align-items: center;
+}
+
+body.focus-theme .tabs-list > [data-tab-id] {
+  border-radius: 12px;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+body.focus-theme .tabs-list > [data-tab-id].active {
+  border: 1px solid light-dark(rgba(255,255,255,.92), rgba(205,184,255,.28));
+  background: linear-gradient(135deg, rgba(167,139,250,.25), rgba(103,232,249,.12)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.62), 0 4px 14px rgba(79,55,132,.12) !important;
+}
+
+body.focus-theme .tabs-list > [data-tab-id]:hover:not(.active) {
+  background: light-dark(rgba(255,255,255,.55), rgba(255,255,255,.07));
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item {
+  border-color: transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item.active {
+  color: light-dark(#40335d, #f3edff);
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item.active .tab-title {
+  color: light-dark(#40335d, #f3edff);
+}
+
+body.focus-theme .vertical-tabs-list .vertical-tab-item:active,
+body.focus-theme .tabs-list > [data-tab-id]:active {
+  transform: scale(.985);
+}
+
+body.focus-theme .app-bar .windows-menu-button,
+body.focus-theme .app-bar .tabs > button {
+  border-radius: 12px;
+}
+
+body.focus-theme .tab-view {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+body.focus-theme .tab-contents {
+  border: 1px solid light-dark(rgba(255,255,255,.46), rgba(214,203,255,.09));
+  box-shadow: 0 10px 32px rgba(22,14,43,.07);
+}
+
+body.focus-theme ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+}
+
+body.focus-theme :is(button, [role="button"]) {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.focus-theme *,
+  body.focus-theme *::before,
+  body.focus-theme *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
