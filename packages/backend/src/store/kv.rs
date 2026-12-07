@@ -48,6 +48,7 @@ impl KeyValueStore {
     }
 
     pub fn put(&self, table: &str, key: &str, json_data: &str) -> BackendResult<()> {
+        valid_table_name(table)?;
         let _: Value =
             serde_json::from_str(json_data).map_err(|_| KeyValueStoreError::InvalidValue)?;
 
@@ -59,6 +60,7 @@ impl KeyValueStore {
     }
 
     pub fn list(&self, table: &str) -> BackendResult<Vec<String>> {
+        valid_table_name(table)?;
         let mut stmt = self.conn.prepare(&format!("SELECT data FROM {}", table))?;
         let rows = stmt.query_map([], |row| {
             let data: String = row.get(0)?;
@@ -73,6 +75,7 @@ impl KeyValueStore {
     }
 
     pub fn get(&self, table: &str, key: &str) -> BackendResult<Option<String>> {
+        valid_table_name(table)?;
         let mut stmt = self
             .conn
             .prepare(&format!("SELECT data FROM {} WHERE key = ?", table))?;
@@ -92,6 +95,7 @@ impl KeyValueStore {
     }
 
     pub fn update(&self, table: &str, key: &str, changes_json: &str) -> BackendResult<()> {
+        valid_table_name(table)?;
         let changes_value: Value =
             serde_json::from_str(changes_json).map_err(|_| KeyValueStoreError::InvalidValue)?;
 
@@ -141,6 +145,7 @@ impl KeyValueStore {
     }
 
     pub fn delete(&self, table: &str, key: &str) -> BackendResult<()> {
+        valid_table_name(table)?;
         self.conn.execute(
             &format!("DELETE FROM {} WHERE key = ?", table),
             params![key],
@@ -518,4 +523,17 @@ mod tests {
             updated_at: Some("2023-01-02T12:34:56Z".to_string()),
         }
     }
+    #[test]
+    fn test_crud_rejects_invalid_table_names() {
+        let (store, _dir) = setup_test_db();
+        let invalid_table = "users; DROP TABLE users; --";
+        let json = r#"{"ok":true}"#;
+
+        assert!(store.put(invalid_table, "key", json).is_err());
+        assert!(store.list(invalid_table).is_err());
+        assert!(store.get(invalid_table, "key").is_err());
+        assert!(store.update(invalid_table, "key", json).is_err());
+        assert!(store.delete(invalid_table, "key").is_err());
+    }
+
 }
