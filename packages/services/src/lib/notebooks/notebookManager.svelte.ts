@@ -99,7 +99,7 @@ export class NotebookManager extends EventEmitterBase<NotebookManagerEventHandle
         //}),
         this.resourceManager.on(ResourceManagerEvents.Deleted, (resourceId: string) => {
           for (const notebook of this.notebooks.values()) {
-            notebook.contents = notebook.contents.filter((e) => e.id !== resourceId)
+            notebook.contents = notebook.contents.filter((entry) => entry.entry_id !== resourceId)
           }
 
           if (isMainRenderer()) {
