@@ -277,6 +277,7 @@
     <div class="app-bar" class:vertical-layout={$tabOrientation === TabOrientation.Vertical}>
       <div class="tabs">
         {#if !isMac()}
+          <AltWindowControls />
           <div class="windows-menu-button">
             <Button onclick={window.api.showAppMenuPopup} square size="md">
               <Icon name="menu" size="1.1em" />
@@ -285,10 +286,6 @@
         {/if}
         {#if $tabOrientation === TabOrientation.Horizontal}
           <TabsListWrapper orientation={$tabOrientation} />
-        {/if}
-
-        {#if !isMac()}
-          <AltWindowControls />
         {/if}
       </div>
     </div>
