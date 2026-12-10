@@ -285,7 +285,7 @@
       <article class="general">
         <img src={appIcon} alt="App Icon" />
         <div class="app-id">
-          <h1>Surf</h1>
+          <h1>FOCUS</h1>
 
           <span class="version-pill">{version}</span>
         </div>
