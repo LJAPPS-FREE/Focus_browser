@@ -1,138 +1,46 @@
-<div align="center">
-  
-![splash](./docs/assets/repo-header.png)
+# FOCUS Browser
 
-[**Website**](https://deta.surf) - [**Discord**](https://deta.surf/discord)
+FOCUS is an independent browser project built on top of the open-source Deta Surf codebase. The goal is to evolve the existing desktop application into a focused browsing and productivity workspace.
 
-</div>
+> **Project status:** early development. FOCUS is not yet a stable release and is not affiliated with or endorsed by Deta.
 
-<br>
+## Product direction
+- Desktop browser experience for Windows first.
+- Clean interface with vertical tabs, a sidebar and split view.
+- Productivity tools such as notes, tasks and a focus timer.
+- Optional AI assistance for working with web content.
+- Local-first principles where practical, with clear user control over data.
 
-# Deta Surf: Your AI Notebook
+## Technical foundation
+- Electron for the desktop application.
+- Svelte and TypeScript for the user interface.
+- Rust components for selected backend functionality.
+- Yarn workspaces and Turborepo for the monorepo and build tasks.
+- electron-vite for application builds.
 
-Deta Surf is an AI notebook that brings all your files and the web directly into your stream of thought.
+The main desktop application lives in `app/`; shared libraries and services live in `packages/`.
 
-It’s meant for simultaneous research and thinking that minimizes the grunt work: manually searching, opening windows & tabs, scrolling, copying and pasting into a document editor.
+## Development
+Requirements: Node.js 22.18.0 or later and Yarn 1.22.22.
 
-Surf is primarily built in Svelte, TypeScript and Rust, runs on MacOS, Windows & Linux, stores data locally in open formats, and is open source.
+```sh
+yarn install
+yarn dev
+```
 
-![split](./docs/assets/split-note.webp)
+Build the application with `yarn build`. The existing Windows x64 installer script is `yarn build:desktop:win:x64`.
 
-## Motivation
+These commands are inherited from the upstream project and have not yet been validated for every FOCUS-specific environment. A Windows build should be tested in CI before being described as a supported release.
 
-Most applications are focused on a single task, or a single media type: notes, websites, or PDFs. Real thinking requires juggling media across sources to make connections and synthesize ideas. We want to help people think better, across all their media.
+## Branding
+The working product name is **FOCUS**. Deta names, logos and other upstream marks are not FOCUS branding and must not be presented as such.
 
-Surf is built to be personal and open, in service of the user. This means local first data, open data formats, open source, and openness with respect to AI models. [Read more](https://deta.surf/motivation).
+## Upstream project and licensing
+FOCUS is based on [Deta Surf](https://github.com/deta/surf). The upstream source describes Apache License 2.0 as its default license, with an MPL-2.0 exception for the `@ghostery/adblocker-electron` patch and possible file-specific license headers.
 
-## Installation
+Retain required copyright, license and attribution notices, and review the license of each relevant component before redistribution. The Apache License does **not** grant rights to use Deta's name or logos as product branding. See [LICENSE](LICENSE) and individual file headers.
 
-Checkout the [installation guide](./docs/INSTALL.md) for detailed instructions.
+FOCUS branding and original contributions are separate from upstream materials. This project does not claim ownership of the upstream Deta Surf code.
 
-For building from source and local development, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## TL;DR - Things to try
-
-- _YouTube Notes_: visit a YouTube video and ask a question
-- _PDF Notes_: open a PDF and ask a question
-- _Create an applet_: use the "app generation" tool and ask for an app
-- _Notes that search the web_: use the "web search" tool and ask a question with "search" in it
-
-## Features
-
-### Multi-Media Library & Notebooks
-
-![notebooks](./docs/assets/readme/notebook-grid.png)
-
-Store almost any media in a private library on your computer, in an open and transparent format.
-
-- Support for local files, sites & links from the web (YouTube, Tweets & more), or create media directly in Surf.
-- Organize this library into Notebooks.
-- Open and use much of your library offline.
-- Use your library to power Surf’s AI features.
-
-Surf's library is built on a local storage engine called SFFS (Surf Flat File System), which stores data in open and transparent formats.
-
-[Details on the library](/docs/LIBRARY.md).
-
-### Smart Notes
-
-![smart-notes](./docs/assets/readme/smart-notes.png)
-
-Explore and think across your digital stuff without opening up a bunch of windows, clicking, scrolling and copying & pasting into your document (or chatbot).
-
-- `@-mention` and auto-generate from any tab, website or any resource in your [library](./docs/LIBRARY.md).
-- Trigger [web searches](./docs/SMART_NOTES.md#web-search) to do research, and bring the results back in your notes.
-- Integrated [citations](./docs/SMART_NOTES.md#citations) deeplinked to original sources, whether a section on a webpage, a timestamp in a video, or a page in a PDF.
-- Generate interactive applications without writing code using [Surflets](./docs/Surflets.md).
-- Paste in images, tables or data from other applications and have Surf understand and incorporate them.
-- Use rich formating, code blocks, to-do lists and more in your notes.
-
-[Read more](/docs/SMART_NOTES.md).
-
-### Tabs, Split View & Sidebar
-
-![split](./docs/assets/another-split.webp)
-
-Surf is built around tabs, split view and a sidebar for easy navigation.
-
-- Open local notes, files or web pages in tabs.
-- Split view allows you to view and interact with multiple resources side by side.
-- The sidebar provides quick access to your Notebooks & notes.
-
-### Surflets (App Generation)
-
-![surflets](./docs/assets/readme/surflets.png)
-
-Surf can code interactive applets to help you visualize, understand or explore concepts or data that are aided with code.
-
-[Read more](./docs/SURFLETS.md).
-
-### AI
-
-![models.png](./docs/assets/readme/models.png)
-
-[Surf’s notes](./docs/SMART_NOTES.md) and [Surflets](./docs/SURFLETS.md) are powered by large language models of your choice.
-
-- Bring your own key for popular models
-- Add a cloud model
-- Use Local Language Models
-
-[Read more](./docs/AI_MODELS.md).
-
-### Shortcuts
-
-Find the most common shortcuts [here](./docs/SHORTCUTS.md).
-
-## Security
-
-_To report a security concern, please see_ https://github.com/deta/surf/security/policy
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for details on contributing to the project and an overview of the codebase.
-
-## Code of Conduct
-
-See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for details on our code of conduct.
-
-## License
-
-The source code for this project is licensed under the Apache 2.0 license, with the following exceptions:
-
-1. Our patch for the @ghostery/adblocker-electron package is licensed under the Mozilla Public License 2.0 (MPL-2.0), consistent with the upstream project's licensing.
-2. Select files may contain their own specific license headers that override the default license.
-
-Unless otherwise specified in the file or directory, all code defaults to the Apache 2.0 license.
-
-See [LICENSE](LICENSE) for more details about the Apache 2.0 license.
-
-**Note:** The Deta name and logos are **not** covered by the Apache 2.0 license.
-
-## Acknowledgements
-
-This project makes use of the following open source packages (not a comprehensive list):
-
-- [Electron](https://www.electronjs.org/)
-- [Tiptap](https://tiptap.dev/)
-- [Svelte](https://svelte.dev/)
-- [Rust](https://www.rust-lang.org/)
+## Roadmap
+The initial roadmap prioritizes understanding and documenting the inherited codebase, establishing FOCUS branding, and validating a Windows development/build workflow before major interface changes.
