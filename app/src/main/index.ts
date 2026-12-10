@@ -22,7 +22,7 @@ import { initializeSFFSMain } from './sffs'
 const log = useLogScope('Main')
 
 const CONFIG = {
-  appName: import.meta.env.M_VITE_PRODUCT_NAME || 'Surf',
+  appName: import.meta.env.M_VITE_PRODUCT_NAME || 'FOCUS',
   appVersion: import.meta.env.M_VITE_APP_VERSION,
   useTmpDataDir: import.meta.env.M_VITE_USE_TMP_DATA_DIR === 'true',
   disableAutoUpdate: import.meta.env.M_VITE_DISABLE_AUTO_UPDATE === 'true',
@@ -190,7 +190,7 @@ const initializeApp = async () => {
 
   isAppLaunched = true
   setInterval(cleanupTempFiles, 60 * 60 * 1000)
-  electronApp.setAppUserModelId('ea.browser.deta.surf')
+  electronApp.setAppUserModelId('com.ljapps.focus')
 
   const appPath = app.getAppPath() + (isDev ? '' : '.unpacked')
   const userDataPath = app.getPath('userData')
