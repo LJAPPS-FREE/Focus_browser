@@ -67,60 +67,55 @@
 
 
 /* --------------------------------------------------------------------------
-   FOCUS — Liquid Glass interface
-   Scoped to the desktop browser shell so embedded web pages remain untouched.
+   FOCUS — quiet, native-feeling desktop theme
+   Neutral surfaces, restrained depth and accessible focus states.
+   Scoped to the app shell; embedded websites are not themed.
    -------------------------------------------------------------------------- */
 :root {
-  --focus-violet: #a78bfa;
-  --focus-violet-strong: #8b5cf6;
-  --focus-cyan: #67e8f9;
-  --focus-ink: #090812;
-  --focus-glass-light: rgba(255, 255, 255, 0.62);
-  --focus-glass-dark: rgba(18, 16, 31, 0.72);
-  --focus-glass-border-light: rgba(255, 255, 255, 0.72);
-  --focus-glass-border-dark: rgba(214, 203, 255, 0.15);
+  --focus-bg: #f5f5f7;
+  --focus-surface: rgba(255, 255, 255, 0.88);
+  --focus-surface-solid: #ffffff;
+  --focus-border: rgba(29, 29, 31, 0.09);
+  --focus-text: #1d1d1f;
+  --focus-muted: #77777c;
+  --focus-hover: rgba(29, 29, 31, 0.055);
+  --focus-selected: #e9e9eb;
+  --focus-shadow: 0 8px 28px rgba(0, 0, 0, 0.055);
 }
 
 body.focus-theme {
-  color: light-dark(#211b32, #f3efff);
-  background: light-dark(#e9e5f4, #090812);
+  color: light-dark(var(--focus-text), #f5f5f7);
+  background: light-dark(var(--focus-bg), #171719);
   color-scheme: light dark;
 }
 
 body.focus-theme .main {
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(167, 139, 250, 0.25), transparent 38%),
-    radial-gradient(ellipse at 95% 100%, rgba(103, 232, 249, 0.16), transparent 35%),
-    light-dark(#e9e5f4, #090812) !important;
+  background: light-dark(#f5f5f7, #171719) !important;
 }
 
 body.focus-theme .app-bar {
-  padding: 9px 12px 5px;
+  padding: 8px 12px 5px;
   background: transparent;
 }
 
-body.focus-theme .tabs {
-  gap: 9px;
-}
+body.focus-theme .tabs { gap: 7px; }
 
 body.focus-theme .tabs::before {
   content: 'FOCUS';
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  height: 30px;
-  padding: 0 12px 0 34px;
-  margin-right: 2px;
-  border-radius: 11px;
-  color: light-dark(#40335d, #f3edff);
+  height: 29px;
+  padding: 0 12px;
+  margin-right: 3px;
+  border-radius: 8px;
+  color: light-dark(#333336, #f5f5f7);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  background:
-    radial-gradient(circle at 16px 15px, #b9a1ff 0 5px, #73ddeb 6px 8px, transparent 9px),
-    linear-gradient(135deg, rgba(167,139,250,.16), rgba(103,232,249,.08));
-  border: 1px solid light-dark(rgba(255,255,255,.7), rgba(214,203,255,.12));
-  box-shadow: inset 0 1px rgba(255,255,255,.42);
+  font-weight: 650;
+  letter-spacing: .12em;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 body.focus-theme .vertical-tabs-container {
@@ -129,121 +124,143 @@ body.focus-theme .vertical-tabs-container {
 }
 
 body.focus-theme .vertical-tabs-list {
-  border: 1px solid light-dark(rgba(255,255,255,.72), rgba(214,203,255,.13));
-  border-radius: 22px;
-  padding: 12px 9px 10px;
-  background: light-dark(rgba(255,255,255,.54), rgba(17,14,30,.72));
-  box-shadow: 0 18px 48px rgba(27, 16, 56, .12), inset 0 1px rgba(255,255,255,.58);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  padding: 10px 8px;
+  border: 1px solid var(--focus-border);
+  border-radius: 14px;
+  background: light-dark(rgba(255,255,255,.82), rgba(38,38,40,.88));
+  box-shadow: var(--focus-shadow);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
 }
 
 body.focus-theme .vertical-tabs-list .tabs-scroll-container {
-  gap: 5px;
+  gap: 4px;
   padding: 4px 2px;
 }
 
 body.focus-theme .vertical-tabs-list .vertical-tab-item {
-  border-radius: 13px;
-  color: light-dark(#514866, #e8e0ff);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: light-dark(#55555a, #c8c8cc);
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 body.focus-theme .vertical-tabs-list .vertical-tab-item.active {
-  border: 1px solid light-dark(rgba(255,255,255,.95), rgba(205,184,255,.3));
-  background: linear-gradient(135deg, rgba(167,139,250,.27), rgba(103,232,249,.13)) !important;
-  box-shadow: inset 0 1px rgba(255,255,255,.58), 0 5px 18px rgba(97,68,160,.13) !important;
+  color: light-dark(#1d1d1f, #ffffff);
+  border-color: light-dark(rgba(29,29,31,.08), rgba(255,255,255,.09));
+  background: light-dark(#e9e9eb, #454548) !important;
+  box-shadow: none !important;
 }
 
 body.focus-theme .vertical-tabs-list .vertical-tab-item:hover:not(.active) {
-  background: light-dark(rgba(255,255,255,.58), rgba(255,255,255,.075)) !important;
+  background: light-dark(#f0f0f2, rgba(255,255,255,.07)) !important;
 }
 
 body.focus-theme .vertical-tabs-list .add-tab-btn-container {
   padding: 8px 3px 1px;
-  border-top: 1px solid light-dark(rgba(82,64,122,.12), rgba(255,255,255,.09));
+  border-top: 1px solid var(--focus-border);
 }
 
 body.focus-theme .tab-view {
   min-width: 0;
   padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 body.focus-theme nav.navbar {
   position: relative;
   z-index: 3;
-  min-height: 48px;
-  height: 48px;
-  padding: 5px 9px;
-  border: 1px solid light-dark(rgba(255,255,255,.82), rgba(214,203,255,.17));
-  border-radius: 17px;
-  background: light-dark(rgba(255,255,255,.66), rgba(19,16,34,.76)) !important;
-  color: light-dark(#332a49, #f0eaff);
-  box-shadow: 0 8px 28px rgba(31,19,59,.10), inset 0 1px rgba(255,255,255,.65);
-  backdrop-filter: blur(30px) saturate(175%);
-  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  min-height: 46px;
+  height: 46px;
+  padding: 4px 8px;
+  border: 1px solid var(--focus-border);
+  border-radius: 11px;
+  background: light-dark(rgba(255,255,255,.9), rgba(38,38,40,.92)) !important;
+  color: light-dark(#333336, #f5f5f7);
+  box-shadow: 0 2px 8px rgba(0,0,0,.035);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
 }
 
-body.focus-theme nav.navbar .group {
-  gap: 3px;
-}
+body.focus-theme nav.navbar .group { gap: 3px; }
 
 body.focus-theme nav.navbar [data-button-root] {
-  border-radius: 11px;
-  color: light-dark(#51466a, #e9e0ff);
-  transition: background .16s ease, transform .16s ease;
+  border-radius: 8px;
+  color: light-dark(#55555a, #d2d2d7);
+  transition: background-color 140ms ease;
 }
 
 body.focus-theme nav.navbar [data-button-root]:hover {
-  background: light-dark(rgba(153,119,235,.12), rgba(180,151,255,.14));
+  background: var(--focus-hover);
 }
 
 body.focus-theme nav.navbar .breadcrumbs,
-body.focus-theme nav.navbar .search {
-  min-width: 0;
+body.focus-theme nav.navbar .search { min-width: 0; }
+
+body.focus-theme .tabs-list {
+  gap: 6px;
+  padding-inline: 5px;
+  align-items: center;
+}
+
+body.focus-theme .tabs-list > [data-tab-id] {
+  border-radius: 8px;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+body.focus-theme .tabs-list > [data-tab-id].active {
+  border: 1px solid var(--focus-border);
+  background: light-dark(#e9e9eb, #454548) !important;
+  box-shadow: none !important;
+}
+
+body.focus-theme .tabs-list > [data-tab-id]:hover:not(.active) {
+  background: var(--focus-hover);
 }
 
 body.focus-theme .tab-contents {
   overflow: hidden;
-  border-radius: 18px;
+  border: 1px solid var(--focus-border);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.035);
 }
 
 body.focus-theme .container aside,
 body.focus-theme .container .sidebar-content {
-  border-radius: 18px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
 body.focus-theme .container aside {
   margin-left: 5px;
-  border: 1px solid light-dark(rgba(255,255,255,.7), rgba(214,203,255,.14));
-  background: light-dark(rgba(255,255,255,.58), rgba(18,15,31,.74));
-  box-shadow: 0 12px 34px rgba(24,16,48,.10);
-  backdrop-filter: blur(26px) saturate(165%);
-  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid var(--focus-border);
+  background: light-dark(rgba(255,255,255,.9), rgba(38,38,40,.94));
+  box-shadow: var(--focus-shadow);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
 }
 
-body.focus-theme .container .resize-handle {
-  width: 7px;
-}
-
+body.focus-theme .container .resize-handle { width: 7px; }
 body.focus-theme .container .resize-handle::before {
   width: 3px;
   border-radius: 999px;
-  background: light-dark(rgba(129,99,194,.16), rgba(211,190,255,.2));
+  background: light-dark(rgba(29,29,31,.12), rgba(255,255,255,.16));
 }
 
 body.focus-theme :is(button, [role="button"], input, textarea, select) {
-  accent-color: var(--focus-violet-strong);
+  accent-color: #55555a;
 }
 
-body.focus-theme :is(input, textarea, select) {
-  border-radius: 12px;
-}
+body.focus-theme :is(input, textarea, select) { border-radius: 8px; }
 
 body.focus-theme :focus-visible {
-  outline: 2px solid rgba(167,139,250,.8);
+  outline: 2px solid light-dark(#77777c, #b8b8bd);
   outline-offset: 2px;
 }
+
+body.focus-theme ::-webkit-scrollbar-thumb { border-radius: 999px; }
 
 @media (prefers-reduced-transparency: reduce) {
   body.focus-theme nav.navbar,
@@ -251,99 +268,15 @@ body.focus-theme :focus-visible {
   body.focus-theme .container aside {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: light-dark(#f5f1fc, #171326) !important;
+    background: light-dark(#ffffff, #262628) !important;
   }
 }
 
-/* FOCUS Liquid Glass — finishing pass for both tab layouts */
-body.focus-theme .app-bar {
-  position: relative;
-  z-index: 4;
-}
-
-body.focus-theme .tabs-list {
-  gap: 7px;
-  padding-inline: 5px;
-  align-items: center;
-}
-
-body.focus-theme .tabs-list > [data-tab-id] {
-  border-radius: 12px;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-body.focus-theme .tabs-list > [data-tab-id].active {
-  border: 1px solid light-dark(rgba(255,255,255,.92), rgba(205,184,255,.28));
-  background: linear-gradient(135deg, rgba(167,139,250,.25), rgba(103,232,249,.12)) !important;
-  box-shadow: inset 0 1px rgba(255,255,255,.62), 0 4px 14px rgba(79,55,132,.12) !important;
-}
-
-body.focus-theme .tabs-list > [data-tab-id]:hover:not(.active) {
-  background: light-dark(rgba(255,255,255,.55), rgba(255,255,255,.07));
-}
-
-body.focus-theme .vertical-tabs-list .vertical-tab-item {
-  border-color: transparent;
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
-}
-
-body.focus-theme .vertical-tabs-list .vertical-tab-item.active {
-  color: light-dark(#40335d, #f3edff);
-}
-
-body.focus-theme .vertical-tabs-list .vertical-tab-item.active .tab-title {
-  color: light-dark(#40335d, #f3edff);
-}
-
-body.focus-theme .vertical-tabs-list .vertical-tab-item:active,
-body.focus-theme .tabs-list > [data-tab-id]:active {
-  transform: scale(.985);
-}
-
-body.focus-theme .app-bar .windows-menu-button,
-body.focus-theme .app-bar .tabs > button {
-  border-radius: 12px;
-}
-
-body.focus-theme .tab-view {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-body.focus-theme .tab-contents {
-  border: 1px solid light-dark(rgba(255,255,255,.46), rgba(214,203,255,.09));
-  box-shadow: 0 10px 32px rgba(22,14,43,.07);
-}
-
-body.focus-theme ::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-}
-
-body.focus-theme :is(button, [role="button"]) {
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    transform 150ms ease;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  body.focus-theme *,
-  body.focus-theme *::before,
-  body.focus-theme *::after {
+  body.focus-theme *, body.focus-theme *::before, body.focus-theme *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
 }
-
